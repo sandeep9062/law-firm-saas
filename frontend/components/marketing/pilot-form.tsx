@@ -40,7 +40,7 @@ export function PilotForm() {
       <Field id="casesPerMonth" label="Family-based cases per month" error={errors.casesPerMonth?.message}>
         <Select defaultValue="" {...register("casesPerMonth")} {...aria("casesPerMonth")}>
           <option value="" disabled>Select a range</option>
-          {CASE_VOLUMES.map((v) => <option key={v} value={v}>{v}</option>)}
+          {Object.values(CASE_VOLUMES).map((v) => <option key={v} value={v}>{v}</option>)}
         </Select>
       </Field>
       {serverError && <p role="alert" className="text-sm text-destructive">{serverError}</p>}

@@ -1,32 +1,78 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /* Palette: navy (primary) + teal (single accent). Contrast checked for WCAG AA on white. */
+@theme {
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --radius: 0.5rem;
+
+  --color-background: 0 0% 100%;
+  --color-foreground: 217 45% 14%;
+  --color-card: 0 0% 100%;
+  --color-card-foreground: 217 45% 14%;
+  --color-primary: 217 66% 15%;
+  --color-primary-foreground: 0 0% 100%;
+  --color-secondary: 214 32% 96%;
+  --color-secondary-foreground: 217 66% 15%;
+  --color-muted: 214 32% 96%;
+  --color-muted-foreground: 215 19% 35%;
+  --color-accent: 175 80% 26%;
+  --color-accent-foreground: 0 0% 100%;
+  --color-destructive: 0 70% 42%;
+  --color-destructive-foreground: 0 0% 100%;
+  --color-border: 214 24% 88%;
+  --color-input: 214 24% 80%;
+  --color-ring: 175 80% 26%;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
     --foreground: 217 45% 14%;
     --card: 0 0% 100%;
     --card-foreground: 217 45% 14%;
-    --primary: 217 66% 15%;            /* navy #0D1F3F */
+    --primary: 217 66% 15%;
     --primary-foreground: 0 0% 100%;
     --secondary: 214 32% 96%;
     --secondary-foreground: 217 66% 15%;
     --muted: 214 32% 96%;
     --muted-foreground: 215 19% 35%;
-    --accent: 175 80% 26%;             /* teal #0D7A72 */
+    --accent: 175 80% 26%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 70% 42%;
     --destructive-foreground: 0 0% 100%;
     --border: 214 24% 88%;
     --input: 214 24% 80%;
     --ring: 175 80% 26%;
-    --radius: 0.5rem;
   }
-  * { @apply border-border; }
-  body { @apply bg-background text-foreground font-sans antialiased; }
-  h1, h2, h3 { @apply font-serif tracking-tight; }
-  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2; }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--ring)), 0 0 0 4px hsl(var(--background));
+  }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

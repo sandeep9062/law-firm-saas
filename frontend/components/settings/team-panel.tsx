@@ -66,7 +66,7 @@ export function TeamPanel() {
           <Field id="inv-email" label="Email" error={errors.email?.message}>
             <Input id="inv-email" type="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? "inv-email-msg" : undefined} {...register("email")} />
           </Field>
-          <Field id="inv-role" label="Role"><Select id="inv-role" {...register("role")}>{ROLES.map((r) => <option key={r}>{r}</option>)}</Select></Field>
+          <Field id="inv-role" label="Role"><Select id="inv-role" {...register("role")}>{Object.values(ROLES).map((r) => <option key={r}>{r}</option>)}</Select></Field>
           {inviteError && <p role="alert" className="text-sm text-destructive">{inviteError}</p>}
           <Button type="submit" disabled={invite.isPending}>
             {invite.isPending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <UserPlus className="h-4 w-4" aria-hidden="true" />}Send invite

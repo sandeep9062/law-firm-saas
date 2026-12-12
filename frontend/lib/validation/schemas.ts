@@ -1,12 +1,17 @@
 import { z } from "zod";
 
-export const CASE_VOLUMES = ["1–5", "6–15", "16–30", "31+"] as const;
+export const CASE_VOLUMES = {
+  "1–5": "1–5",
+  "6–15": "6–15",
+  "16–30": "16–30",
+  "31+": "31+",
+} as const;
 
 export const pilotSchema = z.object({
   name: z.string().trim().min(2, "Enter your full name"),
   firmName: z.string().trim().min(2, "Enter your firm name"),
   email: z.string().trim().email("Enter a valid email address"),
-  casesPerMonth: z.enum(CASE_VOLUMES, { errorMap: () => ({ message: "Select an approximate volume" }) }),
+  casesPerMonth: z.enum(CASE_VOLUMES, "Select an approximate volume"),
 });
 export type PilotInput = z.infer<typeof pilotSchema>;
 
@@ -33,13 +38,17 @@ const country = z.string().trim().min(2, "Enter a country of birth");
 const optionalEmail = z.string().trim().email("Enter a valid email address").or(z.literal(""));
 
 export const newCaseSchema = z.object({
-  caseType: z.enum(CASE_TYPES, { errorMap: () => ({ message: "Choose a case type to continue" }) }),
+  caseType: z.enum(CASE_TYPES, "Choose a case type to continue"),
   petitionerName: name, petitionerDob: dob, petitionerCountry: country, petitionerEmail: optionalEmail,
   beneficiaryName: name, beneficiaryDob: dob, beneficiaryCountry: country, beneficiaryEmail: optionalEmail,
 });
 export type NewCaseInput = z.infer<typeof newCaseSchema>;
 
-const ROLES = ["Attorney", "Paralegal", "Admin"] as const;
+const ROLES = {
+  Attorney: "Attorney",
+  Paralegal: "Paralegal",
+  Admin: "Admin",
+} as const;
 export { ROLES };
 
 export const firmProfileSchema = z.object({

@@ -22,7 +22,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => { if (status === "unauthenticated") router.replace("/login"); }, [status, router]);
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const id = setTimeout(() => setOpen(false), 0);
+    return () => clearTimeout(id);
+  }, [pathname]);
 
   if (status !== "authenticated" || !user) {
     return <div role="status" className="flex min-h-screen items-center justify-center text-muted-foreground">Loading your workspace…</div>;

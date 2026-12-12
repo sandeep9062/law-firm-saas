@@ -36,12 +36,12 @@ export interface CaseFilters {
   status?: CaseStatus | "all";
 }
 
-export const CASE_TYPES = [
-  "I-130 + I-485 (Spouse of USC)",
-  "I-130 (Spouse of USC)",
-  "I-130 + I-485 (Parent of USC)",
-  "I-130 (Sibling of USC)",
-] as const satisfies readonly CaseType[];
+export const CASE_TYPES = {
+  "I-130 + I-485 (Spouse of USC)": "I-130 + I-485 (Spouse of USC)",
+  "I-130 (Spouse of USC)": "I-130 (Spouse of USC)",
+  "I-130 + I-485 (Parent of USC)": "I-130 + I-485 (Parent of USC)",
+  "I-130 (Sibling of USC)": "I-130 (Sibling of USC)",
+} as const satisfies Record<CaseType, CaseType>;
 
 export const CASE_TYPE_INFO: Record<CaseType, { forms: FormId[]; description: string }> = {
   "I-130 + I-485 (Spouse of USC)": { forms: ["I-130", "I-485", "I-765", "I-864"], description: "Beneficiary is in the U.S. and files for adjustment of status with the petition." },

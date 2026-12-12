@@ -24,11 +24,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>("loading");
 
   useEffect(() => {
+    let authenticated = false;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) { setUser(JSON.parse(raw) as User); setStatus("authenticated"); return; }
+      if (raw) {
+        authenticated = true;
+        const id = setTimeout(() => {
+          setUser(JSON.parse(raw) as User);
+          setStatus("authenticated");
+        }, 0);
+        return () => clearTimeout(id);
+      }
     } catch { /* storage unavailable */ }
-    setStatus("unauthenticated");
+    if (!authenticated) {
+      const id = setTimeout(() => setStatus("unauthenticated"), 0);
+      return () => clearTimeout(id);
+    }
   }, []);
 
   const persist = (u: User) => {

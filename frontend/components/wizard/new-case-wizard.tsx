@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { FileDropzone } from "@/components/ui/file-dropzone";
 import { createCase } from "@/lib/api/client";
 import { newCaseSchema, type NewCaseInput } from "@/lib/validation/schemas";
-import { CASE_TYPES, CASE_TYPE_INFO } from "@/types";
+import { CASE_TYPES, CASE_TYPE_INFO, type CaseType } from "@/types";
 import { PartyFields } from "./party-fields";
 import { Stepper } from "./stepper";
 
@@ -32,7 +32,7 @@ export function NewCaseWizard() {
 
   const mutation = useMutation({
     mutationFn: (v: NewCaseInput) => createCase({
-      caseType: v.caseType, documentCount: files.length,
+      caseType: v.caseType as CaseType, documentCount: files.length,
       petitioner: { fullName: v.petitionerName, dateOfBirth: v.petitionerDob, countryOfBirth: v.petitionerCountry, email: v.petitionerEmail || undefined },
       beneficiary: { fullName: v.beneficiaryName, dateOfBirth: v.beneficiaryDob, countryOfBirth: v.beneficiaryCountry, email: v.beneficiaryEmail || undefined },
     }),
@@ -40,6 +40,7 @@ export function NewCaseWizard() {
   });
 
   const next = async () => { if (await trigger(STEP_FIELDS[step])) setStep((s) => s + 1); };
+  // eslint-disable-next-line react-hooks/incompatible-library
   const selected = watch("caseType");
 
   return (
@@ -54,7 +55,7 @@ export function NewCaseWizard() {
         <div hidden={step !== 0}>
           <fieldset className="space-y-3">
             <legend className="mb-3 font-serif text-xl font-semibold">What kind of case is this?</legend>
-            {CASE_TYPES.map((t) => (
+            {Object.values(CASE_TYPES).map((t) => (
               <label key={t} className="flex cursor-pointer gap-3 rounded-lg border bg-card p-4 has-[:checked]:border-accent has-[:checked]:bg-accent/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
                 <input type="radio" value={t} className="mt-1 h-4 w-4 accent-[hsl(var(--accent))]" {...register("caseType")} />
                 <span>
