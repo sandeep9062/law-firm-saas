@@ -34,7 +34,7 @@ export function LoginForm() {
       </Field>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <Button type="submit" className="w-full" disabled={isSubmitting}>{isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}Log in</Button>
-      <p className="text-center text-sm text-muted-foreground">New to CaseFlow? <Link href="/signup" className="font-medium text-accent underline">Create an account</Link></p>
+      <p className="text-center text-sm text-muted-foreground">New to Green Cases? <Link href="/signup" className="font-medium text-accent underline">Create an account</Link></p>
     </form>
   );
 }

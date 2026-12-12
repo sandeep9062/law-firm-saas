@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./logo";
+import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/#how-it-works", label: "How it works" },
@@ -21,11 +22,11 @@ export function MarketingHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+    <header className={cn("sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md backdrop-blur", "shadow-sm")}>
       <div className="container flex h-16 items-center justify-between">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-6 text-sm md:flex">
-          {links.map((l) => <Link key={l.href} href={l.href} className="rounded-sm text-muted-foreground hover:text-foreground">{l.label}</Link>)}
+          {links.map((l) => <Link key={l.href} href={l.href} className="rounded-sm text-muted-foreground hover:text-foreground transition-colors">{l.label}</Link>)}
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex"><Link href="/login">Log in</Link></Button>

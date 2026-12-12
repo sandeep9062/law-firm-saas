@@ -19,14 +19,15 @@ export function Tabs({ tabs, label }: { tabs: TabItem[]; label: string }) {
 
   const current = tabs.find((t) => t.id === active) ?? tabs[0];
   return (
-    <div>
-      <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b">
+    <div className="w-full">
+      <div role="tablist" aria-label={label} className="flex gap-1 [&>[role=tab]]:shrink-0 border-b border-border">
         {tabs.map((t, i) => (
           <button key={t.id} ref={(el) => { refs.current[t.id] = el; }} role="tab" id={`tab-${t.id}`} type="button"
             aria-selected={t.id === active} aria-controls={`panel-${t.id}`} tabIndex={t.id === active ? 0 : -1}
             onClick={() => setActive(t.id)} onKeyDown={(e) => onKeyDown(e, i)}
-            className={cn("-mb-px whitespace-nowrap rounded-t-md border-b-2 px-4 py-3 text-sm font-medium",
-              t.id === active ? "border-accent text-primary" : "border-transparent text-muted-foreground hover:text-foreground")}>
+            className={cn("-mb-px whitespace-nowrap rounded-t-lg border-b-2 px-4 py-3.5 text-sm font-medium transition-colors",
+              t.id === active ? "border-accent bg-accent/5 text-primary" : "border-transparent text-muted-foreground hover:bg-secondary hover:text-foreground",
+              "data-[state=active]:border-accent data-[state=active]:text-primary")} data-state={t.id === active ? "active" : "inactive"}>
             {t.label}
           </button>
         ))}

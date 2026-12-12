@@ -16,7 +16,7 @@ interface AuthContextValue {
   signOut: () => void;
 }
 
-const STORAGE_KEY = "caseflow.session";
+const STORAGE_KEY = "green-cases.session";
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {

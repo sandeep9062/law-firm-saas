@@ -18,14 +18,14 @@ export function CaseList({ cases }: { cases: Case[] }) {
           </thead>
           <tbody className="divide-y">
             {cases.map((c) => (
-              <tr key={c.id} className="hover:bg-secondary/60">
+              <tr key={c.id} className="hover:bg-secondary/50 transition-colors">
                 <th scope="row" className="px-4 py-4 font-medium">
                   <Link href={`/app/cases/${c.id}`} className="rounded-sm text-primary underline-offset-4 hover:underline">{c.clientName}</Link>
                 </th>
-                <td className="px-4 py-4">{c.caseType}</td>
+                <td className="px-4 py-4 text-sm text-muted-foreground">{c.caseType}</td>
                 <td className="px-4 py-4"><StatusBadge status={c.status} /></td>
                 <td className="px-4 py-4"><Deadline iso={c.deadline} done={c.status === "Ready to File"} /></td>
-                <td className="min-w-40 px-4 py-4"><Progress value={c.progress} label={`${c.clientName} progress`} /></td>
+                <td className="min-w-[140px] px-4 py-4"><Progress value={c.progress} label={`${c.clientName} progress`} /></td>
               </tr>
             ))}
           </tbody>

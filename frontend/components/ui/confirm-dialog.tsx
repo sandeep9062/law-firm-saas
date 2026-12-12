@@ -23,7 +23,7 @@ export function ConfirmDialog({ open, title, description, confirmLabel, onConfir
 
   return (
     <dialog ref={ref} onCancel={(e) => { e.preventDefault(); onCancel(); }} aria-labelledby="confirm-title" aria-describedby="confirm-desc"
-      className="w-[min(28rem,calc(100vw-2rem))] rounded-lg border bg-card p-6 text-card-foreground shadow-xl backdrop:bg-black/40">
+      className="w-[min(28rem,calc(100vw-2rem))] rounded-xl border bg-card p-6 text-card-foreground shadow-lg backdrop-blur-sm bg-black/25 animate-[confirm-dialog_show_0.3s_ease-out]">
       <h2 id="confirm-title" className="font-serif text-xl font-semibold">{title}</h2>
       <p id="confirm-desc" className="mt-2 text-muted-foreground">{description}</p>
       <div className="mt-6 flex justify-end gap-3">

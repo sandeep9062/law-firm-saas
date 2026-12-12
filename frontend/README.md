@@ -1,6 +1,6 @@
-# CaseFlow (frontend)
+# Green Cases (frontend)
 
-Frontend for CaseFlow, a SaaS that helps small US immigration law firms prepare family-based green card cases
+Frontend for Green Cases, a SaaS that helps small US immigration law firms prepare family-based green card cases
 (I-130, I-485, I-765, I-864). Documents are uploaded, data is extracted, forms are pre-filled, and **an attorney reviews
 and approves everything**. The AI only assists. This tool does not provide legal advice.
 

@@ -102,7 +102,7 @@ export function buildInitialActivity(c: Case): ActivityEntry[] {
   const day = c.createdAt;
   const items: ActivityEntry[] = [{ id: `${c.id}_a1`, at: `${day}T09:00:00`, actor: c.assignedTo, action: "Created the case" }];
   if (c.status !== "Intake") items.push({ id: `${c.id}_a2`, at: `${day}T09:20:00`, actor: c.assignedTo, action: "Uploaded client documents" });
-  if (["AI Draft", "Attorney Review", "Ready to File"].includes(c.status)) items.push({ id: `${c.id}_a3`, at: `${day}T09:25:00`, actor: "CaseFlow AI", action: "Extracted document data and pre-filled forms (draft, pending attorney review)" });
+  if (["AI Draft", "Attorney Review", "Ready to File"].includes(c.status)) items.push({ id: `${c.id}_a3`, at: `${day}T09:25:00`, actor: "Green Cases AI", action: "Extracted document data and pre-filled forms (draft, pending attorney review)" });
   return items;
 }
 

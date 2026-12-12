@@ -41,6 +41,7 @@ export function CaseDetailView({ id }: { id: string }) {
   }
 
   const c = data.case;
+  const initials = c.clientName.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
   const tabs: TabItem[] = [
     { id: "documents", label: "Documents", panel: <DocumentsTab caseId={c.id} documents={data.documents} /> },
     { id: "forms", label: "Forms", panel: <FormsTab caseId={c.id} forms={data.forms} /> },
@@ -53,15 +54,26 @@ export function CaseDetailView({ id }: { id: string }) {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       {back}
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-3"><h1 className="text-3xl font-semibold text-primary">{c.clientName}</h1><StatusBadge status={c.status} /></div>
-          <p className="mt-1 text-muted-foreground">{c.caseType} · Assigned to {c.assignedTo}</p>
+      <header className="flex flex-wrap items-start justify-between gap-4 rounded-xl border bg-card p-5 md:p-6 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-semibold">{initials}</div>
+            <div>
+              <div className="flex items-center gap-2"><h1 className="text-2xl font-serif font-semibold text-primary">{c.clientName}</h1><StatusBadge status={c.status} /></div>
+              <p className="mt-1 text-sm text-muted-foreground">{c.caseType} · Assigned to {c.assignedTo}</p>
+            </div>
+          </div>
+          <dl className="grid min-w-56 gap-3 text-sm">
+            <div className="flex flex-col">
+              <dt className="text-xs text-muted-foreground uppercase tracking-wider">Deadline</dt>
+              <dd className="font-medium"><Deadline iso={c.deadline} done={c.status === "Ready to File"} /></dd>
+            </div>
+            <div className="flex flex-col">
+              <dt className="sr-only">Progress</dt>
+              <dd className="flex items-center gap-2"><Progress value={c.progress} label="Case progress" className="w-32" /><span className="text-sm font-medium">{c.progress}%</span></dd>
+            </div>
+          </dl>
         </div>
-        <dl className="grid min-w-56 gap-2 text-sm">
-          <div><dt className="text-muted-foreground">Deadline</dt><dd className="font-medium"><Deadline iso={c.deadline} done={c.status === "Ready to File"} /></dd></div>
-          <div><dt className="sr-only">Progress</dt><dd><Progress value={c.progress} label="Case progress" /></dd></div>
-        </dl>
       </header>
       <Tabs tabs={tabs} label="Case sections" />
     </div>

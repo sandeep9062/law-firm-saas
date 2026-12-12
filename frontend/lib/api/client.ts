@@ -108,7 +108,7 @@ export async function saveCoverLetter(caseId: string, text: string): Promise<voi
 
 export async function regenerateCoverLetter(caseId: string): Promise<string> {
   const d = loadDetail(caseId);
-  d.coverLetter = buildCoverLetter(d.case); logActivity(d, "Regenerated cover letter draft", "CaseFlow AI");
+  d.coverLetter = buildCoverLetter(d.case); logActivity(d, "Regenerated cover letter draft", "Green Cases AI");
   return delay(d.coverLetter);
 }
 

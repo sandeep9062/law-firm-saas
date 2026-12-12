@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileDropzone } from "@/components/ui/file-dropzone";
 import { createCase } from "@/lib/api/client";
 import { newCaseSchema, type NewCaseInput } from "@/lib/validation/schemas";
@@ -53,36 +54,52 @@ export function NewCaseWizard() {
 
       <form onSubmit={handleSubmit((v) => mutation.mutate(v))} noValidate className="space-y-6">
         <div hidden={step !== 0}>
-          <fieldset className="space-y-3">
-            <legend className="mb-3 font-serif text-xl font-semibold">What kind of case is this?</legend>
-            {Object.values(CASE_TYPES).map((t) => (
-              <label key={t} className="flex cursor-pointer gap-3 rounded-lg border bg-card p-4 has-[:checked]:border-accent has-[:checked]:bg-accent/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
-                <input type="radio" value={t} className="mt-1 h-4 w-4 accent-[hsl(var(--accent))]" {...register("caseType")} />
-                <span>
-                  <span className="block font-medium">{t}</span>
-                  <span className="block text-sm text-muted-foreground">{CASE_TYPE_INFO[t].description}</span>
-                  <span className="mt-1 block text-sm">Forms: {CASE_TYPE_INFO[t].forms.join(", ")}</span>
-                </span>
-              </label>
-            ))}
-            {errors.caseType && <p role="alert" className="text-sm text-destructive">{errors.caseType.message}</p>}
-          </fieldset>
+          <Card>
+            <CardHeader>
+              <CardTitle>What kind of case is this?</CardTitle>
+            </CardHeader>
+            <CardContent className="p-4">
+              <fieldset className="space-y-3">
+                {Object.values(CASE_TYPES).map((t) => (
+                  <label key={t} className="flex cursor-pointer gap-3 rounded-lg border bg-card p-4 has-[:checked]:border-accent has-[:checked]:bg-accent/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+                    <input type="radio" value={t} className="mt-1 h-4 w-4 accent-[hsl(var(--accent))]" {...register("caseType")} />
+                    <span>
+                      <span className="block font-medium">{t}</span>
+                      <span className="block text-sm text-muted-foreground">{CASE_TYPE_INFO[t].description}</span>
+                      <span className="mt-1 block text-sm">Forms: {CASE_TYPE_INFO[t].forms.join(", ")}</span>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+              {errors.caseType && <p role="alert" className="mt-3 text-sm text-destructive">{errors.caseType.message}</p>}
+            </CardContent>
+          </Card>
         </div>
 
         <div hidden={step !== 1} className="space-y-6">
-          <PartyFields prefix="petitioner" legend="Petitioner (U.S. citizen)" hint="The person filing the petition." register={register} errors={errors} />
-          <PartyFields prefix="beneficiary" legend="Beneficiary" hint="The relative applying for the green card." register={register} errors={errors} />
+          <Card>
+            <CardContent className="p-4">
+              <PartyFields prefix="petitioner" legend="Petitioner (U.S. citizen)" hint="The person filing the petition." register={register} errors={errors} />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4">
+              <PartyFields prefix="beneficiary" legend="Beneficiary" hint="The relative applying for the green card." register={register} errors={errors} />
+            </CardContent>
+          </Card>
         </div>
 
         {step === 2 && (
-          <div className="space-y-4">
-            <div>
-              <h2 className="font-serif text-xl font-semibold">Upload documents</h2>
-              <p className="text-sm text-muted-foreground">Passports, birth and marriage certificates, tax returns. You can skip this and upload later.</p>
-            </div>
-            <FileDropzone files={files} onChange={setFiles} />
-            {selected && <p className="text-sm text-muted-foreground">Creating a <strong>{selected}</strong> case with {files.length} document{files.length === 1 ? "" : "s"}. Files stay on this device in demo mode.</p>}
-          </div>
+          <Card className="space-y-4">
+            <CardHeader className="pb-3">
+              <CardTitle>Upload documents</CardTitle>
+              <CardDescription>Passports, birth and marriage certificates, tax returns. You can skip this and upload later.</CardDescription>
+            </CardHeader>
+            <CardContent className="p-4 pt-0">
+              <FileDropzone files={files} onChange={setFiles} />
+              {selected && <p className="mt-3 text-sm text-muted-foreground">Creating a <strong>{selected}</strong> case with {files.length} document{files.length === 1 ? "" : "s"}. Files stay on this device in demo mode.</p>}
+            </CardContent>
+          </Card>
         )}
 
         {mutation.isError && <p role="alert" className="text-sm text-destructive">We couldn’t create the case. Your entries are saved here, so try again.</p>}

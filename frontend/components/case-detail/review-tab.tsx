@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/utils";
 import type { CaseDetail } from "@/types";
 
 function packetText(d: CaseDetail): string {
-  const lines = [`CaseFlow filing packet: ${d.case.clientName}`, d.case.caseType, ""];
+  const lines = [`Green Cases filing packet: ${d.case.clientName}`, d.case.caseType, ""];
   d.forms.forEach((f) => { lines.push(`== ${f.formId} ==`); f.fields.forEach((x) => lines.push(`${x.label}: ${x.value || "(blank)"}`)); lines.push(""); });
   lines.push("== Cover letter ==", d.coverLetter);
   return lines.join("\n");

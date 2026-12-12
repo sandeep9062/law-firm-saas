@@ -4,12 +4,17 @@
 @theme {
   --font-sans: "Source Sans 3", system-ui, sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
-  --radius: 0.5rem;
+
+  --radius: 0.6rem;
+  --radius-sm: 0.4rem;
+  --radius-lg: 1rem;
 
   --color-background: 0 0% 100%;
   --color-foreground: 217 45% 14%;
   --color-card: 0 0% 100%;
   --color-card-foreground: 217 45% 14%;
+  --color-popover: 0 0% 100%;
+  --color-popover-foreground: 217 45% 14%;
   --color-primary: 217 66% 15%;
   --color-primary-foreground: 0 0% 100%;
   --color-secondary: 214 32% 96%;
@@ -23,6 +28,11 @@
   --color-border: 214 24% 88%;
   --color-input: 214 24% 80%;
   --color-ring: 175 80% 26%;
+
+  --shadow: 0 1px 3px 0 hsl(var(--primary) / 0.08), 0 1px 2px -1px hsl(var(--primary) / 0.08);
+  --shadow-sm: 0 1px 2px 0 hsl(var(--primary) / 0.06);
+  --shadow-md: 0 4px 6px -1px hsl(var(--primary) / 0.08), 0 2px 4px -2px hsl(var(--primary) / 0.06);
+  --shadow-lg: 0 10px 15px -3px hsl(var(--primary) / 0.08), 0 4px 6px -4px hsl(var(--primary) / 0.06);
 }
 
 @layer base {
@@ -31,6 +41,8 @@
     --foreground: 217 45% 14%;
     --card: 0 0% 100%;
     --card-foreground: 217 45% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 45% 14%;
     --primary: 217 66% 15%;
     --primary-foreground: 0 0% 100%;
     --secondary: 214 32% 96%;
@@ -48,6 +60,13 @@
 
   * {
     border-color: hsl(var(--border));
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    margin-inline: auto;
   }
 
   body {
@@ -55,6 +74,21 @@
     color: hsl(var(--foreground));
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    body {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      padding-inline: 2rem;
+    }
   }
 
   h1,
@@ -64,9 +98,38 @@
     letter-spacing: -0.025em;
   }
 
+  ::selection {
+    background-color: hsl(var(--accent) / 0.2);
+    color: hsl(var(--accent-foreground));
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.2);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.35);
+  }
+
   :focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px hsl(var(--ring)), 0 0 0 4px hsl(var(--background));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
   }
 }
 

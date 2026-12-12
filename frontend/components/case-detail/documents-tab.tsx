@@ -26,7 +26,7 @@ export function DocumentsTab({ caseId, documents }: { caseId: string; documents:
       {upload.isError && <p role="alert" className="text-sm text-destructive">Upload failed. Try again.</p>}
 
       {documents.length === 0 ? (
-        <StatePanel icon={FileText} title="No documents yet" description="Upload a passport, birth certificate, marriage certificate, or tax return and CaseFlow will extract the details for you." />
+        <StatePanel icon={FileText} title="No documents yet" description="Upload a passport, birth certificate, marriage certificate, or tax return and Green Cases will extract the details for you." />
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
           <ul aria-label="Uploaded documents" className="space-y-2">

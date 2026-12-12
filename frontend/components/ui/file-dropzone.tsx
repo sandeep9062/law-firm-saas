@@ -35,10 +35,10 @@ export function FileDropzone({ files, onChange }: FileDropzoneProps) {
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); add(e.dataTransfer.files); }}
-        className={cn("flex flex-col items-center rounded-lg border-2 border-dashed p-8 text-center transition-colors", dragging ? "border-accent bg-accent/5" : "border-input bg-card")}
+        className={cn("flex flex-col items-center rounded-xl border-2 border-dashed p-8 text-center transition-all duration-200", dragging ? "border-accent bg-accent/5" : "border-input bg-card")}
       >
         <UploadCloud className="h-9 w-9 text-accent" aria-hidden="true" />
-        <p className="mt-3 font-medium">Drag and drop documents here</p>
+        <p className="mt-3 font-medium">{dragging ? "Drop to upload" : "Drag and drop documents here"}</p>
         <p className="mt-1 text-sm text-muted-foreground">PDF, JPG, or PNG, up to 10 MB each</p>
         <input ref={input} id={id} type="file" multiple accept=".pdf,.jpg,.jpeg,.png" className="sr-only" onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
         <Button type="button" variant="outline" className="mt-4" onClick={() => input.current?.click()}>Choose files</Button>

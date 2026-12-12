@@ -2,7 +2,7 @@ export const DISCLAIMER = "This tool assists attorneys and does not provide lega
 
 export function DisclaimerFooter() {
   return (
-    <footer className="border-t bg-secondary px-5 py-4 text-center text-sm text-muted-foreground">
+    <footer className="border-t border-border bg-secondary px-5 py-6 text-center text-xs text-muted-foreground">
       <p>{DISCLAIMER}</p>
     </footer>
   );

@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { StatePanel } from "@/components/ui/state-panel";
@@ -34,17 +35,25 @@ export function FirmProfileForm() {
   if (isError) return <StatePanel tone="error" icon={AlertTriangle} title="We couldn’t load your firm profile" description="Check your connection and try again." action={<Button onClick={() => refetch()}>Try again</Button>} />;
 
   return (
-    <form onSubmit={handleSubmit((v) => save.mutate(v))} noValidate className="max-w-xl space-y-5">
-      {FIELDS.map((f) => (
-        <Field key={f.id} id={f.id} label={f.label} error={errors[f.id]?.message}>
-          <Input id={f.id} type={f.type} autoComplete={f.auto} aria-invalid={!!errors[f.id]} aria-describedby={errors[f.id] ? `${f.id}-msg` : undefined} {...register(f.id)} />
-        </Field>
-      ))}
-      <div className="flex items-center gap-4">
-        <Button type="submit" disabled={!isDirty || save.isPending}>{save.isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}Save changes</Button>
-        <p role="status" className="text-sm text-muted-foreground">{save.isSuccess && !isDirty ? "Saved." : ""}</p>
-      </div>
-      {save.isError && <p role="alert" className="text-sm text-destructive">We couldn’t save your changes. Try again.</p>}
-    </form>
+    <Card className="max-w-xl">
+      <CardHeader>
+        <CardTitle>Firm profile</CardTitle>
+        <CardDescription>Update your firm’s contact details.</CardDescription>
+      </CardHeader>
+      <CardContent className="p-6 pt-0 space-y-5">
+        <form onSubmit={handleSubmit((v) => save.mutate(v))} noValidate>
+          {FIELDS.map((f) => (
+            <Field key={f.id} id={f.id} label={f.label} error={errors[f.id]?.message}>
+              <Input id={f.id} type={f.type} autoComplete={f.auto} aria-invalid={!!errors[f.id]} aria-describedby={errors[f.id] ? `${f.id}-msg` : undefined} {...register(f.id)} />
+            </Field>
+          ))}
+          <div className="flex items-center gap-4">
+            <Button type="submit" disabled={!isDirty || save.isPending}>{save.isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}Save changes</Button>
+            <p role="status" className="text-sm text-muted-foreground">{save.isSuccess && !isDirty ? "Saved." : ""}</p>
+          </div>
+          {save.isError && <p role="alert" className="text-sm text-destructive">We couldn’t save your changes. Try again.</p>}
+        </form>
+      </CardContent>
+    </Card>
   );
 }

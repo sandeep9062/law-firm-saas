@@ -16,8 +16,8 @@ const sans = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "CaseFlow — Family green card case preparation",
-    template: "%s · CaseFlow",
+    default: "Green Cases — Family green card case preparation",
+    template: "%s · Green Cases",
   },
   description:
     "Prepare family-based green card cases faster. Attorney-reviewed, always.",

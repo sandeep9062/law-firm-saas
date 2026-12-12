@@ -1,5 +1,5 @@
 const items = [
-  { q: "Does CaseFlow give legal advice or decide eligibility?", a: "No. CaseFlow extracts data and pre-fills forms. Your attorney decides what is accurate, what to file, and when." },
+  { q: "Does Green Cases give legal advice or decide eligibility?", a: "No. Green Cases extracts data and pre-fills forms. Your attorney decides what is accurate, what to file, and when." },
   { q: "Can I edit anything the AI fills in?", a: "Yes. Every field shows a confidence level and can be edited. Low-confidence fields are flagged for review." },
   { q: "Which forms are supported?", a: "Family-based filings: I-130, I-485, I-765, and I-864, with an evidence checklist and a drafted cover letter." },
   { q: "Is client data used to train AI models?", a: "No. Client documents and extracted data are never used to train models." },
